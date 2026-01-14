@@ -1,3 +1,4 @@
+import Image from "next/image";
 type Property = {
   id: string;
   title: string;
@@ -13,7 +14,7 @@ type PropertyCardProps = {
 export default function PropertyCard({ property }: PropertyCardProps) {
   return (
     <div className="border p-4 rounded">
-      <img src={property.image} alt={property.title} />
+      <Image src={property.image} alt={property.title} />
       <h3 className="text-lg font-semibold">{property.title}</h3>
       <p>{property.location}</p>
       <p className="font-bold">${property.price}</p>

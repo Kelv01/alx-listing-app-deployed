@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 type Property = {
   id: string;
@@ -16,7 +17,7 @@ type PropertyDetailProps = {
 export default function PropertyDetail({ property }: PropertyDetailProps) {
   return (
     <div className="max-w-3xl mx-auto p-4">
-      <img
+      <Image
         src={property.image}
         alt={property.title}
         className="w-full rounded"

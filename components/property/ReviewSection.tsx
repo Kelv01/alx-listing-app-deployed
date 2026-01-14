@@ -11,15 +11,10 @@ type Review = {
 };
 
 const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
-  // Guard: don't render or fetch if propertyId is missing
-  if (!propertyId) {
-    return null;
-  }
-
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const fetchReviews = async () => {
       try {
         const response = await axios.get(
@@ -42,6 +37,10 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
 
     fetchReviews();
   }, [propertyId]);
+
+  if (!propertyId) {
+    return null;
+  }
 
   if (loading) {
     return <p>Loading reviews...</p>;

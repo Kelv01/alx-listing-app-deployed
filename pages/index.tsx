@@ -8,12 +8,14 @@ const Home = () => {
   //const [activeFilter, setActiveFilter] = useState(false);
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
-  const [propertyId, setPropertyId] = React.useState<string | null>(null);
+  //const [propertyId, setPropertyId] = React.useState<string | null>(null);
+
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const response = await axios.get("/api/properties");
+        const response = await axios.get(`${API_BASE_URL}/properties`);
         setProperties(response.data);
       } catch (error) {
         console.error("Error fetching properties:", error);
@@ -23,32 +25,7 @@ const Home = () => {
     };
 
     fetchProperties();
-  }, []);
-
-  React.useEffect(() => {
-    const fetchProperties = async () => {
-      // Guard: avoid calling API with undefined/null id
-      if (!propertyId) return;
-
-      try {
-        const res = await axios.get(`/api/properties/${propertyId}`);
-        // ...existing code to handle res...
-      } catch (err) {
-        if (axios.isAxiosError(err) && err.response?.status === 404) {
-          console.error(
-            "Property not found (404). Verify endpoint and propertyId:",
-            propertyId,
-            "URL:",
-            err.config?.url
-          );
-        } else {
-          console.error(err);
-        }
-      }
-    };
-
-    fetchProperties();
-  }, [propertyId]);
+  }, [API_BASE_URL]);
 
   if (loading) {
     return <p>Loading...</p>;
